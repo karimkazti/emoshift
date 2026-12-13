@@ -105,7 +105,7 @@ def format_preset_status() -> str:
     return "\n".join(lines)
 
 
-with gr.Blocks(title="EmoShift — Emotional Voice Shifter", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="EmoShift — Emotional Voice Shifter") as demo:
     gr.Markdown(
         "# EmoShift\n"
         "Open-source **Emotional Voice Shifter** for AI voices & recordings — designed for **CPU & low-VRAM GPUs**.\n"
@@ -172,4 +172,4 @@ with gr.Blocks(title="EmoShift — Emotional Voice Shifter", theme=gr.themes.Sof
 
 
 if __name__ == "__main__":
-    demo.launch(server_name="127.0.0.1", server_port=7860)
+    demo.launch(server_name="127.0.0.1", server_port=7860, theme=gr.themes.Soft())
