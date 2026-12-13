@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Local outputs & downloaded model backends
+outputs/*.wav
+outputs/*.mp3
+backends/
+models/
+.cache/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local helper script
+publish_github.bat
+
+# Local helper script
+publish_github.bat
