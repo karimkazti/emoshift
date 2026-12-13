@@ -1,5 +1,6 @@
 """EmoShift Gradio WebUI - Emotional Voice Shifter for CPU & Low-VRAM GPUs."""
 
+import inspect
 import shutil
 import time
 from pathlib import Path
@@ -171,5 +172,15 @@ with gr.Blocks(title="EmoShift — Emotional Voice Shifter") as demo:
         )
 
 
+def launch_app(share: bool = False, server_name: str = "127.0.0.1", server_port: int = 7860) -> None:
+    kwargs = {"share": share}
+    if not share:
+        kwargs["server_name"] = server_name
+        kwargs["server_port"] = server_port
+    if "theme" in inspect.signature(demo.launch).parameters:
+        kwargs["theme"] = gr.themes.Soft()
+    demo.launch(**kwargs)
+
+
 if __name__ == "__main__":
-    demo.launch(server_name="127.0.0.1", server_port=7860, theme=gr.themes.Soft())
+    launch_app()
